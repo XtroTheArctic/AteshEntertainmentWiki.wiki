@@ -1,9 +1,5 @@
 * Model Naming:
-<br>
-<br>
 Avoid using numbers like Tree1 and Tree2. Try describing the differences like Tree_Small and Tree_Tall.
-<br>
-<br>
 
 * Default Blender Scene:
 <br>
