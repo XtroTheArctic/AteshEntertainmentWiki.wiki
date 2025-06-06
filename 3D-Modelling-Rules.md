@@ -11,7 +11,6 @@ If the people in the game need to be able to walk on some parts of the  building
 In Unity, the game pins objects down to the terrain so they look nicely laying on the terrain. This includes the objects which are created as first level children of the main object. For this purpose:
 
 1. The objects which sit on the terrain must be modelled with a deep, sinking-into-terrain skirt so when they are pinned down on a steep area of the terrain, they don't look like some part of them is flying up in the air. For example, the main building model should have a deep base. This is true for individual fence/pen pieces.
-<br>
 Skirt depth must be 30 grid cell in Blender (default grid size).
 
 2. The objects which need to be pinned down individually must be at the top level of the model hierarchy which effectively makes them first level children of the model in Unity. Example: Individual fence/pen pieces.
