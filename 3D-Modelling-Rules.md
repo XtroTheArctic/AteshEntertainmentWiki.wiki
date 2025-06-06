@@ -92,7 +92,9 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 <br>
 <br>
 ![image](https://github.com/user-attachments/assets/4d51856c-9d74-416a-aae8-99aa255735e1)
+
 ![image](https://github.com/user-attachments/assets/a648a56a-6a4a-4fb6-a955-4cd85082f2dd)
+
 <br>
 <br>
 
