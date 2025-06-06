@@ -10,18 +10,18 @@ If the people in the game need to be able to walk on some parts of the  building
 ## Object Hierarchy For Pinning Down Objects
 In Unity, the game pins objects down to the terrain so they look nicely laying on the terrain. This includes the objects which are created as first level children of the main object. For this purpose:
 
-    1. The objects which sit on the terrain must be modelled with a deep, sinking-into-terrain skirt so when they are pinned down on a steep area of the terrain, they don't look like some part of them is flying up in the air. For example, the main building model should have a deep base. This is true for individual fence/pen pieces.
+1. The objects which sit on the terrain must be modelled with a deep, sinking-into-terrain skirt so when they are pinned down on a steep area of the terrain, they don't look like some part of them is flying up in the air. For example, the main building model should have a deep base. This is true for individual fence/pen pieces.
 <br>
 <br>
 Skirt depth must be 30 grid cell in Blender (default grid size).
 
-    2. The objects which need to be pinned down individually must be at the top level of the model hierarchy which effectively makes them first level children of the model in Unity. Example: Individual fence/pen pieces.
+2. The objects which need to be pinned down individually must be at the top level of the model hierarchy which effectively makes them first level children of the model in Unity. Example: Individual fence/pen pieces.
 
-    3. If an object must fly in the air (not pinned down) but must be at the top level of the model hierarchy for some reason, they must be wrapped into another top level object which has its base at the bottom of the model. When this wrapper gets pinned down in Unity, its child object will still fly in the air.
+3. If an object must fly in the air (not pinned down) but must be at the top level of the model hierarchy for some reason, they must be wrapped into another top level object which has its base at the bottom of the model. When this wrapper gets pinned down in Unity, its child object will still fly in the air.
 
-    4. The objects which need to be pinned down along with the main building (not pinned down individually) must be the children of the main building (Example: Stairs objects which are separately meshed to make them walkable).
+4. The objects which need to be pinned down along with the main building (not pinned down individually) must be the children of the main building (Example: Stairs objects which are separately meshed to make them walkable).
 
-    5. Logical organization of objects in Blender can still be made by creating collections. Blender collections don't get exported to GLTF so the objects in a collection will still be the first level children in Unity.
+5. Logical organization of objects in Blender can still be made by creating collections. Blender collections don't get exported to GLTF so the objects in a collection will still be the first level children in Unity.
 
 ## Mesh Instancing (Linked Duplicate)
 Repetitive objects must be duplicated as linked meshes. Example: Fence objects must use a single Fence mesh.
@@ -81,8 +81,8 @@ _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 </pre>
 
 ## EXPORTING:
-    1. Wrap the model objects into a collection and name it as how it's used in Unity (Ex: The blender file's name may be "Car v1 Final" but it will be named as "Car" in Unity.
+1. Wrap the model objects into a collection and name it as how it's used in Unity (Ex: The blender file's name may be "Car v1 Final" but it will be named as "Car" in Unity.
 
-    2. Apply the GLTF export options to the collection as shown in the screenshot below and save the blender file with these changes. This way, we can export the model with standardized options via a single button click.
+2. Apply the GLTF export options to the collection as shown in the screenshot below and save the blender file with these changes. This way, we can export the model with standardized options via a single button click.
 
 ![image](https://github.com/user-attachments/assets/5b4d818a-f025-4fd3-91ef-c0f345b873a6)
