@@ -1,17 +1,10 @@
-* Model Naming:
-<br>
+# Model Naming:
 Avoid using numbers like Tree1 and Tree2. Try describing the differences like Tree_Small and Tree_Tall.
 
-* Default Blender Scene:
-<br>
-<br>
+# Default Blender Scene:
 Start model creation using the default startup file of Blender. This way, the existing textures, materials and meshes don't get copied into the new blender file.
-<br>
-<br>
 
-* Making Some Parts Of The Model Walkable:
-<br>
-<br>
+# Making Some Parts Of The Model Walkable:
 If the people in the game need to be able to walk on some parts of the  building model, those parts must be meshed separately. In Unity, some components and layers will be assigned to these objects to make them walkable (Example: Stairs object in front of the building entrance).
 <br>
 <br>
