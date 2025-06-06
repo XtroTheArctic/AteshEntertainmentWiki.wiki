@@ -1,17 +1,13 @@
-# Model Naming:
+## Model Naming:
 Avoid using numbers like Tree1 and Tree2. Try describing the differences like Tree_Small and Tree_Tall.
 
-# Default Blender Scene:
+## Default Blender Scene:
 Start model creation using the default startup file of Blender. This way, the existing textures, materials and meshes don't get copied into the new blender file.
 
-# Making Some Parts Of The Model Walkable:
+## Making Some Parts Of The Model Walkable:
 If the people in the game need to be able to walk on some parts of the  building model, those parts must be meshed separately. In Unity, some components and layers will be assigned to these objects to make them walkable (Example: Stairs object in front of the building entrance).
-<br>
-<br>
 
-* Object Hierarchy For Pinning Down Objects:
-<br>
-<br>
+## Object Hierarchy For Pinning Down Objects:
 In Unity, the game pins objects down to the terrain so they look nicely laying on the terrain. This includes the objects which are created as first level children of the main object. For this purpose:
 
     1. The objects which sit on the terrain must be modelled with a deep, sinking-into-terrain skirt so when they are pinned down on a steep area of the terrain, they don't look like some part of them is flying up in the air. For example, the main building model should have a deep base. This is true for individual fence/pen pieces.
