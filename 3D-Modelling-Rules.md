@@ -78,7 +78,7 @@ _____ > LeftUpLeg > LeftLeg > LeftFoot > (LeftToe)<br>
 _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 </pre>
 
-## EXPORTING:
+## Exporting
 1. Wrap the model objects into a collection and name it as how it's used in Unity (Ex: The blender file's name may be "Car v1 Final" but it will be named as "Car" in Unity.
 
 2. Apply the GLTF export options to the collection as shown in the screenshot below and save the blender file with these changes. This way, we can export the model with standardized options via a single button click.
