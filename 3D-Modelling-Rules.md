@@ -64,7 +64,12 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 
 ![image](https://github.com/user-attachments/assets/a648a56a-6a4a-4fb6-a955-4cd85082f2dd)
 
-## Character Bone Names
+## Actor Modelling (Humanoid and Non-humanoid)
+1. Keep Armature's default name "Armature".
+2. Keep Armature's and Skin mesh's transforms at origin and with zero rotation and scale.
+3. Implement all animations of a non-humanoid actor in the same single file as separate Blender Actions. Humanoid animations doesn't have to be implemented in the same file because, in Unity, Mecanim can apply different animations onto any humanoid model.
+
+## Humanoid Actor Bone Names
 Optional ones are marked with parentheses below.
 <pre>
 Hips > Spine > (Chest) > (UpperChest) > (Neck) > Head > (Jaw)<br>
