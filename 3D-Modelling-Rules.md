@@ -94,6 +94,6 @@ _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 
 3. For actor models, configure 2 exporters at the same time: GLTF for model itself and FBX for animations.
 
-![image](https://github.com/user-attachments/assets/e412bd92-5e15-4a94-a8f8-5970a3e38059)
+![image](https://github.com/user-attachments/assets/add89893-0a24-4a46-82a8-9fd51e2c6cc7)
 ![image](https://github.com/user-attachments/assets/66d0f738-3a57-4732-885e-43d145a66d32)
 
