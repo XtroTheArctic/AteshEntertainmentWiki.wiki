@@ -91,3 +91,9 @@ _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 2. Apply the GLTF export options to the collection as shown in the screenshot below and save the blender file with these changes. This way, we can export the model with standardized options via a single button click.
 
 ![image](https://github.com/user-attachments/assets/5b4d818a-f025-4fd3-91ef-c0f345b873a6)
+
+3. For actor models, configure 2 exporters at the same time: GLTF for model itself and FBX for animations.
+
+![image](https://github.com/user-attachments/assets/e412bd92-5e15-4a94-a8f8-5970a3e38059)
+![image](https://github.com/user-attachments/assets/e412bd92-5e15-4a94-a8f8-5970a3e38059)
+![image](https://github.com/user-attachments/assets/e412bd92-5e15-4a94-a8f8-5970a3e38059)
