@@ -62,7 +62,7 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 <br>
 ![image](https://github.com/user-attachments/assets/4d51856c-9d74-416a-aae8-99aa255735e1)
 
-![image](https://github.com/user-attachments/assets/a648a56a-6a4a-4fb6-a955-4cd85082f2dd)
+![image](https://github.com/user-attachments/assets/5108cff2-9d6d-4a72-802b-f0340e478f1f)
 
 ## Actor Modelling (Humanoid and Non-Humanoid)
 1. Name the Armature as same as the model name because in Unity it's included in imported animation name.
