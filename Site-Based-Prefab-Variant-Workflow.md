@@ -1,3 +1,12 @@
+## The purpose of this workflow:
+
+The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
+
+1. The unapplied changes causes the prefab in the scene to not be in sync with the original prefab.
+2. The applied changes causes undesired and unnoticed side effects on the other scenes which use the same source prefab.
+
+We developed this workflow to overcome these problems.
+
 ## Definitions
 * Prefab: Almost everywhere this word mentioned in this document, it includes Variants too.
 * Site: A Scene or a Prefab where a designer can place a Prefab. Example: A Unit prefab contains an Actor prefab.
