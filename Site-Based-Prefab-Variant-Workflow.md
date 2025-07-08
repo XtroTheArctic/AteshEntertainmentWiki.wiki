@@ -14,5 +14,9 @@ We developed this workflow to overcome these problems.
 
 ## Rules
 
+1. RUNTIME PREFAB: The prefabs which are designed to get instantiated during runtime are out of context for this workflow. They should not be added to a scene during design time and they must be named as usual and placed in _Runtime folder. Since they are added to "0" scenes, they are automatically excluded from rule #2.
+
+2. GAMEOBJECT: If a prefab is supposed to be added to a single scene as a single instance then it should not be designed as a prefab in the first place. It should be added to that single scene as a regular gameobject.
+
 * _DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
 * zz_DONT_EDIT_: A variant (containing this prefix) MUST be created for every prefab which can be modified in any Site. This is true for every layer of variants created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
