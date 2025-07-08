@@ -1,4 +1,4 @@
-### This topic is outdated. Please see [Site Based Prefab Variant Workflow](Site%20Based%20Prefab%20Variant%20Workflow)
+### This topic is outdated. Please see [Sealed Prefab Workflow](Sealed%20Prefab%20Workflow)
 ---
 
 The purpose of this workflow:
