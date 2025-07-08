@@ -18,15 +18,15 @@ This workflow is developed to overcome these problems.
 
 2. GAMEOBJECT: If a prefab is created to be added to a single site as a single instance then it should not be designed as a prefab in the first place. It should be added to that single site as a regular gameobject.
 
-3. GLOBAL PREFAB: If the instances of a prefab will have same settings in all sites, it should just be named regularly without zz_DONT_EDIT_ prefix or _DONT_USE postfix.<br>
+3. GLOBAL PREFAB: If the instances of a prefab will have same settings in all sites, it should just be named regularly without zz_DONT_EDIT_ prefix or \_DONT_USE postfix.<br>
 Example 1: WorldWaterChunk is used only in Game scene and all instances are exactly the same.<br>
 Example 2: SettlementWater is used in many settlement map scenes with many instances in those scenes but all those scenes are considered to be a single Settlement type scene so SettlementWater is a regular prefab.
 
 4. SEALED PREFAB: 
-* _DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
+* \_DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
 * zz_DONT_EDIT_: A variant (containing this prefix) MUST be created for every prefab which can be modified in any Site. This is true for every layer of variants created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
 
-5. SEALED VARIANT: A new layer of sealed prefab can be designed on top of an existing sealed prefab for applying specific modifications for specific purposes. These layered sealed prefab variants must be named with the specific purpose in mind and they too must have _DONT_USE postfix + zz_DONT_EDIT_ prefix structure.<br>
+5. SEALED VARIANT: A new layer of sealed prefab can be designed on top of an existing sealed prefab for applying specific modifications for specific purposes. These layered sealed prefab variants must be named with the specific purpose in mind and they too must have \_DONT_USE postfix + zz_DONT_EDIT_ prefix structure.<br>
 Example: WaterLevel_DONT_USE is a sealed prefab with zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE is a variant of that zz_DONT_EDIT_ variant. WaterLevel_Settlement_DONT_USE is a sealed variant because it also has its zz_DONT_EDIT_ variant.
 
 ## Conclusion
