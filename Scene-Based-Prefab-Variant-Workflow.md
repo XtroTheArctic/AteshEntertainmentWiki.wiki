@@ -1,3 +1,5 @@
+Important Notice: The word "Scene" in this document actually refers to a Site where a prefab can be placed. Since a prefab can be placed in another prefab (Ex: A unit prefab contains an Actor prefab), the containing prefab is considered to be a Site and the Scene word in this document covers those containing prefabs too.
+
 The purpose of this workflow:
 
 The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
@@ -9,6 +11,8 @@ The prefabs which are added to the scenes in design time are subject to human er
 To overcome these problems, we developed a workflow which strictly encourages the designers to create 1 to 1 relationships between prefabs and the scenes which those prefabs are used in.
 
 Rules:
+
+0. Any unapplied changes on a prefab in a scene can always be applied safely unless the modified file in Git says "DONT_EDIT". This rule removes the first detrimental effect mentioned above. A designer is always free to forget to apply the changes. He can come back and apply them at any time without a worry.
 
 1. RUNTIME PREFAB: The prefabs which are designed to get instantiated during runtime are out of discussion for this workflow. They should not be added to a scene during design time and they must be named as usual and placed in \_Runtime folder. Since they are added to "0" scenes, they are automatically excluded from rule #2.
 
