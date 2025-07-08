@@ -32,4 +32,4 @@ Example: WaterLevel_DONT_USE is a sealed prefab with zz_DONT_EDIT_ variant and W
 
 ## Conclusion
 
-By following these rules, the designer will always be free to modify the prefabs in all sites and apply the changes at will unless the changes cause zz_DONT_EDIT_ variants to be modified. If this happens unintentionally, the designer will notice his mistake while committing his work to version control and he will fix his design accordingly.
+By following these rules, a designer will always be free to modify the prefab instances in all sites and apply the changes at will unless the changes cause zz_DONT_EDIT_ variants to be modified. When this happens unintentionally, the designer will notice his mistake while committing his work to version control and he will fix his design accordingly. The designer is also free to forget applying the changes. He can come back and apply them at any time without a worry.
