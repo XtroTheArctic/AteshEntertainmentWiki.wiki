@@ -18,7 +18,7 @@ This workflow is developed to overcome these problems.
 
 2. GAMEOBJECT: If a prefab is created to be added to a single site as a single instance then it should not be designed as a prefab in the first place. It should be added to that single site as a regular gameobject.
 
-3. GLOBAL PREFAB: If the instances of a prefab will have same settings (no modifications) in all sites, it should just be named regularly without zz_DONT_EDIT_ prefix or \_DONT_USE postfix.<br>
+3. GLOBAL PREFAB: If the instances of a prefab will have same settings (no modifications) in all sites (even if the instances are in a single site), it should just be named regularly without zz_DONT_EDIT_ prefix or \_DONT_USE postfix.<br>
 Example 1: WorldWaterChunk is used only in Game scene and all instances are exactly the same.<br>
 Example 2: SettlementWater is used in many settlement map scenes with many instances in those scenes but all those scenes are considered to be a single Settlement type scene so SettlementWater is a regular prefab.
 
