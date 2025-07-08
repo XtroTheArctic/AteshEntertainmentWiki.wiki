@@ -23,7 +23,7 @@ Example 1: WorldWaterChunk is used only in Game scene and all instances are exac
 Example 2: SettlementWater is used in many settlement map scenes with many instances in those scenes but all those scenes are considered to be a single Settlement type scene so SettlementWater is a regular prefab.
 
 4. SEALED PREFAB: If a prefab is designed to have different settings (modifications) in one or more sites, it means that the original prefab must be protected from unintentional modifications. This is done by...
-* Naming the prefab with \_DONT_USE postfix: It means DON'T add this prefab to a Site or DON'T create a Variant from it.
+* Naming the prefab with \_DONT_USE postfix: It means DON'T add this prefab to a Site or DON'T create a Variant from it (Except the one below).
 * Creating a variant with zz_DONT_EDIT_ prefix: This prefix will help the designer notice his unintentional modifications on some sites this prefab is used.
 * And using only the zz_DONT_EDIT_ variant in target sites: The prefix must be removed from the prefab instance in the site it's added.
 
