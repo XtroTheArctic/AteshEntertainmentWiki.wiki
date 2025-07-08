@@ -1,14 +1,6 @@
 ### This topic is outdated. Please see [Site Based Prefab Variant Workflow](Site%20Based%20Prefab%20Variant%20Workflow)
 ---
 
-Important Notice: The word "Scene" in this document actually refers to a Site where a prefab can be placed. Since a prefab can be placed in another prefab (Ex: A unit prefab contains an Actor prefab), the containing prefab is considered to be a Site and the Scene word in this document covers those containing prefabs too.
-
-Modification: A value change or a component addition or a gameobject addition.
-
-_DONT_USE: Don't add to a Site or don't create a variant from.
-
-zz_DONT_EDIT_: This variant will be created for every prefab (or variant) which can be modified in any Site. This is true for every layer of variant created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
-
 The purpose of this workflow:
 
 The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
