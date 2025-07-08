@@ -1,4 +1,4 @@
-## The purpose of this workflow:
+## Purpose
 
 The prefabs which are added to some sites (scenes and other prefabs) in design time are subject to human error in a significant way. The designer can modify the prefabs in the site and this has two detrimental effects:
 
