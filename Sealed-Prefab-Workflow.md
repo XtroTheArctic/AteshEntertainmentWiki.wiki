@@ -22,5 +22,10 @@ This workflow is developed to overcome these problems.
 Example 1: WorldWaterChunk is used only in Game scene and all instances are exactly the same.<br>
 Example 2: SettlementWater is used in many settlement map scenes with many instances in those scenes but all those scenes are considered to be a single Settlement type scene so SettlementWater is a regular prefab.
 
+4. SEALED PREFAB: 
 * _DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
 * zz_DONT_EDIT_: A variant (containing this prefix) MUST be created for every prefab which can be modified in any Site. This is true for every layer of variants created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
+
+## Conclusion
+
+By following these rules, the designer will always be free to modify the prefabs in all sites and apply the changes at will unless the changes cause zz_DONT_EDIT_ variants to be modified. If this happens unintentionally, the designer will notice his mistake while committing his work to version control and he will fix his design accordingly.
