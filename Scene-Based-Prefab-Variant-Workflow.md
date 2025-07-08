@@ -2,7 +2,7 @@ Important Notice: The word "Scene" in this document actually refers to a Site wh
 
 Modification: A value change or a component addition or a gameobject addition.
 
-DONT_USE: Don't add to a Site or don't create a variant from.
+_DONT_USE: Don't add to a Site or don't create a variant from.
 
 zz_DONT_EDIT: This variant will be created for every prefab (or variant) which can be modified in any Site.
 
