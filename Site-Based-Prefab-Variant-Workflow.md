@@ -1,11 +1,11 @@
 ## The purpose of this workflow:
 
-The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
+The prefabs which are added to some sites (scenes and other prefabs) in design time are subject to human error in a significant way. The designer can modify the prefabs in the site and this has two detrimental effects:
 
-1. The unapplied changes causes the prefab in the scene to not be in sync with the original prefab.
-2. The applied changes causes undesired and unnoticed side effects on the other scenes which use the same source prefab.
+1. The unapplied changes causes the prefab in the sşte to not be in sync with the original prefab.
+2. The applied changes causes undesired and unnoticed side effects on the other sites which use the same source prefab.
 
-We developed this workflow to overcome these problems.
+This workflow is developed to overcome these problems.
 
 ## Definitions
 * Prefab: Almost everywhere this word mentioned in this document, it includes Variants too.
@@ -14,9 +14,9 @@ We developed this workflow to overcome these problems.
 
 ## Rules
 
-1. RUNTIME PREFAB: The prefabs which are designed to get instantiated during runtime are out of context for this workflow. They should not be added to a scene during design time and they must be named as usual and placed in _Runtime folder. Since they are added to "0" scenes, they are automatically excluded from rule #2.
+1. RUNTIME PREFAB: The prefabs which are designed to get instantiated during runtime are out of context for this workflow. They should not be added to a site during design time, must be named as usual and placed in _Runtime folder. Since they are added to zero sites, they are automatically excluded from rule #2.
 
-2. GAMEOBJECT: If a prefab is supposed to be added to a single scene as a single instance then it should not be designed as a prefab in the first place. It should be added to that single scene as a regular gameobject.
+2. GAMEOBJECT: If a prefab is created to be added to a single site as a single instance then it should not be designed as a prefab in the first place. It should be added to that single site as a regular gameobject.
 
 * _DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
 * zz_DONT_EDIT_: A variant (containing this prefix) MUST be created for every prefab which can be modified in any Site. This is true for every layer of variants created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
