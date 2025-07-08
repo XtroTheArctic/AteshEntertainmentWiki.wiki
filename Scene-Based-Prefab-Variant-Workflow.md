@@ -4,7 +4,7 @@ Modification: A value change or a component addition or a gameobject addition.
 
 _DONT_USE: Don't add to a Site or don't create a variant from.
 
-zz_DONT_EDIT_: This variant will be created for every prefab (or variant) which can be modified in any Site.
+zz_DONT_EDIT_: This variant will be created for every prefab (or variant) which can be modified in any Site. This is true for every layer of variant created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
 
 The purpose of this workflow:
 
