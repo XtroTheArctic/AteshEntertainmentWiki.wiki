@@ -2,7 +2,7 @@
 
 The prefabs which are added to some sites (scenes and other prefabs) in design time are subject to human error in a significant way. The designer can modify the prefabs in the site and this has two detrimental effects:
 
-1. The unapplied changes causes the prefab in the sşte to not be in sync with the original prefab.
+1. The unapplied changes causes the prefab in the site to not be in sync with the original prefab.
 2. The applied changes causes undesired and unnoticed side effects on the other sites which use the same source prefab.
 
 This workflow is developed to overcome these problems.
