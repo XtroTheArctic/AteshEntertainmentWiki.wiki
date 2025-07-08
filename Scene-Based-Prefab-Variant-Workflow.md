@@ -2,6 +2,8 @@ Important Notice: The word "Scene" in this document actually refers to a Site wh
 
 Modification: A value change or a component addition or a gameobject addition.
 
+DONT_USE: Don't add to a Site or don't create a variant from.
+
 The purpose of this workflow:
 
 The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
