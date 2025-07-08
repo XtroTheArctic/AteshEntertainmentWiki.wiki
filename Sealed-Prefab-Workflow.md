@@ -26,6 +26,9 @@ Example 2: SettlementWater is used in many settlement map scenes with many insta
 * _DONT_USE: DON'T add a prefab (containing this postfix) to a Site or DON'T create a Variant from it.
 * zz_DONT_EDIT_: A variant (containing this prefix) MUST be created for every prefab which can be modified in any Site. This is true for every layer of variants created. Example: WaterLevel_DONT_USE has a zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE created from it also has a zz_DONT_EDIT_ variant.
 
+5. SEALED VARIANT: A new layer of sealed prefab can be designed on top of an existing sealed prefab for applying specific modifications for specific purposes. These layered sealed prefab variants must be named with the specific purpose in mind and they too must have _DONT_USE postfix + zz_DONT_EDIT_ prefix structure.<br>
+Example: WaterLevel_DONT_USE is a sealed prefab with zz_DONT_EDIT_ variant and WaterLevel_Settlement_DONT_USE is a variant of that zz_DONT_EDIT_ variant. WaterLevel_Settlement_DONT_USE is a sealed variant because it also has its zz_DONT_EDIT_ variant.
+
 ## Conclusion
 
 By following these rules, the designer will always be free to modify the prefabs in all sites and apply the changes at will unless the changes cause zz_DONT_EDIT_ variants to be modified. If this happens unintentionally, the designer will notice his mistake while committing his work to version control and he will fix his design accordingly.
