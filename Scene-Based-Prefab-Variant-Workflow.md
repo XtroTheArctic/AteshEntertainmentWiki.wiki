@@ -1,5 +1,7 @@
 Important Notice: The word "Scene" in this document actually refers to a Site where a prefab can be placed. Since a prefab can be placed in another prefab (Ex: A unit prefab contains an Actor prefab), the containing prefab is considered to be a Site and the Scene word in this document covers those containing prefabs too.
 
+Modification: A value change or a component addition or a gameobject addition.
+
 The purpose of this workflow:
 
 The prefabs which are added to the scenes in design time are subject to human error in a significant way. The designer can modify the prefabs in the scene and this has two detrimental effects:
