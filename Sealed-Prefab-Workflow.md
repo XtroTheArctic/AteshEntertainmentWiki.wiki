@@ -36,25 +36,3 @@ By following these rules:
 * Designers are free to modify prefab instances within sites and apply changes at any time.
 * If modifications unintentionally affect a zz_DONT_EDIT_ variant, the designer will catch the mistake during version control review and can correct it.
 * Designers can safely delay (or forget) applying changes, returning to them later without risk of untracked inconsistencies.
-
-flowchart TD
-    A[Prefab idea] --> B{Instantiation time?}
-
-    B -->|Only at runtime| RUNTIME[RUNTIME<br/>prefab<br/>in _Runtime]
-    B -->|Placed in site(s)| C{How many sites?}
-
-    %% ── single-site path ──
-    C -->|Single site| D{Instances in that site?}
-    D -->|One|  GO[GAMEOBJECT<br/>plain object]
-    D -->|Multiple| E1{Settings identical?}
-    E1 -->|Identical|   GLOBAL[GLOBAL PREFAB]
-    E1 -->|Different|   SEALED_SINGLE[SEALED PREFAB<br/>_DONT_USE + zz_DONT_EDIT_]
-
-    %% ── multi-site path ──
-    C -->|Multiple sites| E{Settings identical across sites?}
-    E -->|Identical| GLOBAL
-    E -->|Different| SEALED[SEALED PREFAB<br/>_DONT_USE + zz_DONT_EDIT_]
-
-    SEALED --> F{Need purpose-specific variants?}
-    F -->|Yes| VARIANT[SEALED VARIANT<br/>_DONT_USE + zz_DONT_EDIT_]
-    F -->|No|  SEALED
