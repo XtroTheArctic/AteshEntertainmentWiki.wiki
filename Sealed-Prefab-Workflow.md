@@ -36,3 +36,6 @@ By following these rules:
 * Designers are free to modify prefab instances within sites and apply changes at any time.
 * If modifications unintentionally affect a zz_DONT_EDIT_ variant, the designer will catch the mistake during version control review and can correct it.
 * Designers can safely delay (or forget) applying changes, returning to them later without risk of untracked inconsistencies.
+
+https://chatgpt.com/c/6826a819-e8dc-800c-be4c-ce4a125a0c13?model=o3
+![sealed_prefab_workflow_single_sealed](https://github.com/user-attachments/assets/21c93faa-a905-432a-a833-37ae150c13ba)
