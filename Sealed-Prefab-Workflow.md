@@ -38,32 +38,23 @@ By following these rules:
 * Designers can safely delay (or forget) applying changes, returning to them later without risk of untracked inconsistencies.
 
 flowchart TD
-    A[Prefab idea] --> B{Instantiation&nbsp;time?}
+    A[Prefab idea] --> B{Instantiation time?}
 
-    B -- "Only&nbsp;at&nbsp;runtime" --> RUNTIME[**RUNTIME PREFAB**<br>store in <code>_Runtime</code> folder]
+    B -->|Only at runtime| RUNTIME[RUNTIME<br/>prefab<br/>in _Runtime]
+    B -->|Placed in site(s)| C{How many sites?}
 
-    B -- "Placed&nbsp;in&nbsp;site(s)" --> C{How&nbsp;many&nbsp;sites?}
+    %% ── single-site path ──
+    C -->|Single site| D{Instances in that site?}
+    D -->|One|  GO[GAMEOBJECT<br/>plain object]
+    D -->|Multiple| E1{Settings identical?}
+    E1 -->|Identical|   GLOBAL[GLOBAL PREFAB]
+    E1 -->|Different|   SEALED_SINGLE[SEALED PREFAB<br/>_DONT_USE + zz_DONT_EDIT_]
 
-    %% ──────────────────────────────  SINGLE-SITE PATH
-    C -- "Single&nbsp;site" --> D{Instances&nbsp;in&nbsp;that&nbsp;site?}
+    %% ── multi-site path ──
+    C -->|Multiple sites| E{Settings identical across sites?}
+    E -->|Identical| GLOBAL
+    E -->|Different| SEALED[SEALED PREFAB<br/>_DONT_USE + zz_DONT_EDIT_]
 
-    D -- "One&nbsp;instance" --> GO[**GAMEOBJECT**<br>plain GameObject]
-
-    D -- "Multiple&nbsp;instances" --> E1{Settings identical?}
-
-    E1 -- "Identical" --> GLOBAL[**GLOBAL PREFAB**<br>regular prefab]
-
-    E1 -- "Different" --> SEALED_SINGLE[**SEALED PREFAB**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code> variant]
-
-    %% ──────────────────────────────  MULTI-SITE PATH
-    C -- "Multiple&nbsp;sites" --> E{Settings identical across sites?}
-
-    E -- "Identical" --> GLOBAL
-
-    E -- "Different" --> SEALED
-
-    SEALED[**SEALED PREFAB**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code> variant] --> F{Need purpose-specific\nvariants?}
-
-    F -- "Yes" --> VARIANT[**SEALED VARIANT**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code><br>(named by purpose)]
-
-    F -- "No" --> SEALED
+    SEALED --> F{Need purpose-specific variants?}
+    F -->|Yes| VARIANT[SEALED VARIANT<br/>_DONT_USE + zz_DONT_EDIT_]
+    F -->|No|  SEALED
