@@ -36,3 +36,34 @@ By following these rules:
 * Designers are free to modify prefab instances within sites and apply changes at any time.
 * If modifications unintentionally affect a zz_DONT_EDIT_ variant, the designer will catch the mistake during version control review and can correct it.
 * Designers can safely delay (or forget) applying changes, returning to them later without risk of untracked inconsistencies.
+
+flowchart TD
+    A[Prefab idea] --> B{Instantiation&nbsp;time?}
+
+    B -- "Only&nbsp;at&nbsp;runtime" --> RUNTIME[**RUNTIME PREFAB**<br>store in <code>_Runtime</code> folder]
+
+    B -- "Placed&nbsp;in&nbsp;site(s)" --> C{How&nbsp;many&nbsp;sites?}
+
+    %% ──────────────────────────────  SINGLE-SITE PATH
+    C -- "Single&nbsp;site" --> D{Instances&nbsp;in&nbsp;that&nbsp;site?}
+
+    D -- "One&nbsp;instance" --> GO[**GAMEOBJECT**<br>plain GameObject]
+
+    D -- "Multiple&nbsp;instances" --> E1{Settings identical?}
+
+    E1 -- "Identical" --> GLOBAL[**GLOBAL PREFAB**<br>regular prefab]
+
+    E1 -- "Different" --> SEALED_SINGLE[**SEALED PREFAB**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code> variant]
+
+    %% ──────────────────────────────  MULTI-SITE PATH
+    C -- "Multiple&nbsp;sites" --> E{Settings identical across sites?}
+
+    E -- "Identical" --> GLOBAL
+
+    E -- "Different" --> SEALED
+
+    SEALED[**SEALED PREFAB**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code> variant] --> F{Need purpose-specific\nvariants?}
+
+    F -- "Yes" --> VARIANT[**SEALED VARIANT**<br><code>_DONT_USE</code> + <code>zz_DONT_EDIT_</code><br>(named by purpose)]
+
+    F -- "No" --> SEALED
