@@ -18,7 +18,7 @@ The events which are on non-gameobjects can still be defined as static and reset
 ## Play/Edit Mode Events in Atesh.Unity.Application
 
 * EnteredEditMode: Most variables (properties, fields, events, etc.) must be reset in this event because their values are assigned during play mode and they must return to the initial state (null or zero) after exiting play mode.
-
+<br><br>
 ```
 class GameMaster
 {
