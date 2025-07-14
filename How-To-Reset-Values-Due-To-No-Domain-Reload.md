@@ -13,15 +13,15 @@ class LevelMaster
 }
 ```
 
-The events which are on non-gameobjects can still be defined as static and resetting them is done via Atesh's Application Play/Edit mode events system which is described in the rest of this documentation.
+The events which are on non-gameobjects can still be defined as static and resetting them is done via Atesh's Application Play/Edit mode events system which is described below.
 
 ## Play/Edit Mode Events in Atesh.Unity.Application
 
-* There is no need/reason to use EnteredPlayMode and ExitingPlayMode events at the time of writing this documentation. These events may run too late (after entering play mode) or too early (before exiting play mode) to handle something.
+* EnteredEditMode: Most variables (properties, fields, events, etc.) must be reset in this event because their values are assigned during play mode and they must return to the initial state (null or zero) after exiting play mode.
 
-* Most variables (properties, fields, events, etc.) must be reset in EnteredEditMode because their values are assigned during play mode and they must return to the initial state (null or zero) after exiting play mode.
+* ExitingEditMode: Variables used in editor code must be reset in this event because they need to be in initial state when entering the play mode.
 
-* Variables used in editor code must be reset in ExitingEditMode because they need to be in initial state when entering the play mode.
+* EnteredPlayMode and ExitingPlayMode: There is no need/reason to use these events at the time of writing this documentation because these events may run too late (after entering play mode) or too early (before exiting play mode) to handle something.
 
 ## OnValidate
 
