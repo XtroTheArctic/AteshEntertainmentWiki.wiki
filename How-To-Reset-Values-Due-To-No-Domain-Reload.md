@@ -25,7 +25,7 @@ The events which are on non-gameobjects can still be defined as static and reset
 
 ## OnValidate
 
-* Auto-calculated backing fields of some scriptable objects must be reset in OnValidate message of the script they are part of. This method of resetting is easier than subscribing to Play/Edit Mode Events. Scriptable objects in the editor live and keep values forever. Their calculated backing fields needs reset only when a value in the inspector is modified so the next time that value is requested, the backing field can be recalculated regardless when it was requested in play mode or edit mode.
+Auto-calculated backing fields of some scriptable objects must be reset in OnValidate message of the script they are part of. This method of resetting is easier than subscribing to Play/Edit Mode Events. Scriptable objects in the editor live and keep values forever. Their calculated backing fields needs reset only when a value in the inspector is modified so the next time that value is requested, the backing field can be recalculated regardless when it was requested in play mode or edit mode.
 
 ```
 class BuildingType
