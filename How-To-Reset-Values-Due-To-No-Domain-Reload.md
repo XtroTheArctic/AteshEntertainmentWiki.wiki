@@ -51,7 +51,8 @@ class SavedGames
 }
 ```
 
-* EnteredPlayMode and ExitingPlayMode: There is no need/reason to use these events in a built game app at the time of writing this documentation because these events may run too late (after entering play mode) or too early (before exiting play mode) to handle something. We may need to use them rarely for few editor related exceptions as mentioned below.<br><br>
+* EnteredPlayMode and ExitingPlayMode: There is no need/reason to use these events in a built game app at the time of writing this documentation because these events may run too late (after entering play mode) or too early (before exiting play mode) to handle something. We may need to use them rarely for few editor related exceptions as mentioned below.
+<br><br>
 Exception: GameMaster must unsubscribe from Unity's Application.wantsToQuit event before actually exiting play mode otherwise Unity shows this "Application.wantsToQuit: returned false but this is ignored in the Editor.". We use ExitingPlayMode only for this reason.
 
 `static void Application_ExitingPlayMode() => Application.wantsToQuit -= Application_WantsToQuit;`
