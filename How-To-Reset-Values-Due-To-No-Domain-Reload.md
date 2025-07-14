@@ -38,7 +38,7 @@ class GameMaster
 ```
 
 * ExitingEditMode: Variables used in editor code must be reset in this event because they need to be in initial state when entering the play mode.
-
+<br><br>
 SavedGames class has a regular field which gets reset in regular EnteredEditMode event but its Load/Save related events are used in editor via TheSettlementsWindow so those events get reset in ExitingEditMode right before entering play mode.
 ```
 class SavedGames
