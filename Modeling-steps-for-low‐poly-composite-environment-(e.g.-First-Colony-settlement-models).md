@@ -7,7 +7,7 @@
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
 Example list:
 * Yellow-brown wooden wall for all buildings,
-* Plain wooden columns and beams for all buildings (MINISC),
+* Plain wooden columns, beams and frames for all buildings (MINISC),
 * Roof for all buildings,
 * Concrete platform for all buildings (MINISC),
 
