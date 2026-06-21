@@ -10,6 +10,8 @@ Example list:
 * Plain wooden columns, beams and frames for all buildings (MINISC),
 * Roof for all buildings,
 * Concrete platform for all buildings (MINISC),
+* Stone wall on some buildings,
+* 2by2 window on all buildings,
 
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 Example list:
