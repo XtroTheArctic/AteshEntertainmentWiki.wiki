@@ -14,6 +14,8 @@ Example list:
 * Stone wall on some buildings,
 * 2by2 window on all buildings,
 * External wood beam with snow on top,
+* Pipe chimney on all buildings,
+* Roof top pillar on hotel building,
 
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 Example list:
