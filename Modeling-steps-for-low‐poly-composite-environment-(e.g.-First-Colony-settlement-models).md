@@ -1,6 +1,6 @@
 1. Determine all structural surface types including flat-color props (walls, roofs, columns, beams, chimneys, platforms, flat-color street lights).
 
-* If multiple differently colored surfaces can be represented with a single grayscale area (explained below) and vertex coloring (explained below), add them to the list as a single surface type.
+* If multiple differently colored surfaces can be represented with a single grayscale area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
 
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
 Example list:
@@ -12,9 +12,12 @@ Example list:
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
-* Çok yerde kullanılan ve renk farkı gerektirmeyen structural surface'lar için grayscale alan belirle texture'de (maximum is full white, minimum can be far from full black)
-  100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
-  Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
+* Çok yerde kullanılan ve internal renk farkı bulundurmayan (ör: farklı renklerde tuğlalar bulundurmayan duvar) structural surface'lar için grayscale alan belirle texture'de (maximum is full white, minimum can be far from full black)
+100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
+Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
+
+* Tek yerde kullanılan ve internal gradient bulunduran yüzeyler için de grayscale kuralı uygulanabilir.
+<img width="306" height="304" alt="image" src="https://github.com/user-attachments/assets/b6d9e8ef-e3d8-44c7-9fcf-1a30a417583f" />
 
 * Sade (düz renkli + AO'suz + az renkli grayscale gerektirmeyen) yüzeyler real world size gerektirmez. Normal UV map ayrı olduğu için normal map çizgileri olan sade yüzeyler de bu şekilde az texture kullanır.
 
