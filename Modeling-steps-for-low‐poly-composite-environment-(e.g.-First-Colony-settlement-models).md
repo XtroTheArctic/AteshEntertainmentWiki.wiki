@@ -8,14 +8,17 @@
 Example list:
 (Ignoring the cable car system. It's too complicated for this example.)
 * Yellow-brown wooden wall for all buildings,
-* Plain wooden columns, beams and frames for all buildings (MINISC),
+* Plain wooden columns, beams and frames for all buildings and fence tops (MINISC),
+* Plain metal fence rods around all buildings (MINISC). IMPORTANT: This one can't be included in plain wooden one above because they differ on metallic texture.
 * Roof for all buildings,
 * Concrete platform for all buildings (MINISC),
 * Stone wall on some buildings (MINISC),
-* 2by2 window on all buildings,
+* Blue 2by2 cell window on all buildings,
+* Blue doors on all buildings,
 * External wood beam with snow on top,
 * Pipe chimney on all buildings (MINISC),
-* Roof top pillar on hotel building (MINISC),
+* Roof top center pillar on hotel (MINISC),
+* From ground to roof stone chimneys on hotel (top and right side).
 
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 Example list:
@@ -47,3 +50,8 @@ For these reasons, color texture and normal texture parts can not be allocated a
 <img width="230" height="147" alt="image" src="https://github.com/user-attachments/assets/aec2bd85-544c-4729-b2a1-218bc6c4b465" />
 
 * Rename color attribute of mesh (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
+
+* Paint color texture.
+* Paint desired parts in metallic texture: 8bits 1 channel (rare parts are metal)
+* Paint desired parts in roughness texture: 8bits 1 channel (most parts are rough (0.85-0.95). rare parts smooth (glass, metal poles, etc)
+* Paint normal texture.
