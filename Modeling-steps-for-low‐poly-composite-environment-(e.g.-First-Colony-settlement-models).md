@@ -13,8 +13,6 @@ Example list:
 * Roof for all buildings,
 * Concrete platform for all buildings (MINISC),
 * Stone wall on some buildings (MINISC),
-* Blue 2by2 cell window on all buildings,
-* Blue doors on all buildings,
 * External wood beam with snow on top,
 * Pipe chimney on all buildings (MINISC),
 * Roof top center pillar on hotel (MINISC),
@@ -25,9 +23,24 @@ Example list:
 
 2. Determine unique details on STIFCPs: windows, doors, ...
 
+Ski resort:
+* Blue 2by2 cell window on all buildings,
+* Blue doors on all buildings,
+
+Green city:
+
 3. Determine maximum surface size for each determined texture area based on real world size.
 
 4. Determine the unique props and their texture area size similar to real world size but it doesn't have to match exactly.
+
+Ski resort:
+* Red flag,
+* Wood bench,
+* Snowflake sign,
+* Tree type A,
+* Tree type B.
+
+Green city:
 
 * Multi-instance and internally-single-color (MINISC) structural surface'lar için grayscale alan belirle texture'de. Ör: farklı renklerde tuğlalar bulunduran duvar MINISC değildir.
 Grayscale definition: Maximum value (brightest) is full white. Minimum value (dark) can be far from full black, even near white if desired.
