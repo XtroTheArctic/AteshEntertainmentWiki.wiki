@@ -7,7 +7,7 @@
 
 * (See the example lists at the bottom of this page)
 
-2. Determine unique details on STIFCPs: windows, doors, ...
+2. Determine unique details on STIFCPs: windows, doors, banners/signs on walls.
 
 * (See the example lists at the bottom of this page)
 
