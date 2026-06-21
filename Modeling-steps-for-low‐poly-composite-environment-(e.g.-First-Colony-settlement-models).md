@@ -86,10 +86,13 @@ STIFCPs:
 * Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
-* 2by4 vertical window on many buildings,
-* 1by2 vertical window on many buildings (different sized ones are the same),
-* Roof floor window on many buildings,
-* 
+* 2by4 vertical window on houses,
+* 1by2 vertical window on houses (different sized ones are the same),
+* Roof floor window on houses,
+* 3by2 horizontal window on houses (different sized ones are the same),
+* 2by1 vertical window on houses,
+* Brown door on houses,
+
 
 Unique props:
 * Car (body and windows are MINISC separately),
