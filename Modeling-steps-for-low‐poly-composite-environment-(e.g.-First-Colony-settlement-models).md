@@ -5,6 +5,10 @@
 
 2. Determine maximum surface area for each structural surface type based on real world size.
 
+* Çok yerde kullanılan ve renk farkı gerektirmeyen structural surface'lar için grayscale alan belirle texture'de (maximum is full white, minimum can be far from full black)
+  100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
+  Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
+
 * Model significant columns and beams separated from wall surfaces.
 <img width="369" height="397" alt="image" src="https://github.com/user-attachments/assets/3891e3e9-75d2-4e03-9ee1-b3a3cde3f842" />
 
