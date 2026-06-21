@@ -4,11 +4,11 @@
 
 * Sides of a surface belongs to that surface. Don't add them to the list.
 
-(See the example lists at the bottom of this page)
+* (See the example lists at the bottom of this page)
 
 2. Determine unique details on STIFCPs: windows, doors, ...
 
-(See the example lists at the bottom of this page)
+* (See the example lists at the bottom of this page)
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
@@ -16,7 +16,7 @@
 
 * Determine their texture area size similar to real world size but it doesn't have to match exactly.
 
-(See the example lists at the bottom of this page)
+* (See the example lists at the bottom of this page)
 
 
 
