@@ -59,7 +59,7 @@ STIFCPs:
 * Yellow-brown wooden wall for all buildings,
 * Plain wooden columns, beams and frames for all buildings and fence tops (MINISC),
 * Plain metal fence rods around all buildings (MINISC). IMPORTANT: This one can't be included in plain wooden one above because they differ on metallic texture.
-* Roof for all buildings,
+* Snowy roof for all buildings,
 * Concrete platform for all buildings (MINISC),
 * Stone wall on some buildings (MINISC),
 * External wood beam with snow on top,
@@ -83,6 +83,9 @@ Unique props:
 (Ignoring the entire ground texture.)
 
 STIFCPs:
+* House roof (MINISC),
+* House wall (MINISC),
+* 
 * Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
@@ -92,7 +95,7 @@ Unique details on STIFCPs:
 * 3by2 horizontal window on houses (different sized ones are the same),
 * 2by1 vertical window on houses,
 * Brown door on houses,
-
+* Glass door on stores (different sized ones are the same),
 
 Unique props:
 * Car (body and windows are MINISC separately),
