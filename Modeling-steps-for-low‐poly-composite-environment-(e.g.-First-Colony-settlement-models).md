@@ -12,7 +12,7 @@
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
-4. Determine the unique props: signs, flags, vehicles, small pipe chimneys, trees and bushes, ...
+4. Determine the unique props: signs, flags, vehicles, small pipe chimneys, garden decorations, trees and bushes.
 
 * Determine their texture area size similar to real world size but it doesn't have to match exactly.
 
@@ -68,7 +68,7 @@ STIFCPs:
 
 Unique details on STIFCPs:
 * Blue 2by2 cell window on all buildings,
-* Blue doors on all buildings,
+* Blue door on all buildings,
 
 Unique props:
 
@@ -83,9 +83,13 @@ Unique props:
 (Ignoring the entire ground texture.)
 
 STIFCPs:
-* 
+* Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
+* 2by4 vertical window on many buildings,
+* 1by2 vertical window on many buildings (different sized ones are the same),
+* Roof floor window on many buildings,
+* 
 
 Unique props:
 * Car (body and windows are MINISC separately),
@@ -98,9 +102,9 @@ Unique props:
 * Vertical Fraxis sign,
 * Tree with flowers,
 * Tall bush (big and small ones are the same),
-* Horizontal long bush (big and small ones are the same),
-* Thin tree like bush (big and small ones are the same),
-* Ball bush  (big and small ones are the same).
+* Horizontal long bush (different sized ones are the same),
+* Thin tree like bush (different sized ones are the same),
+* Ball bush  (different sized ones are the same).
 
 
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
