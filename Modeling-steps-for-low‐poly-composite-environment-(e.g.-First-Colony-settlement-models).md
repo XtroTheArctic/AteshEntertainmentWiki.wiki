@@ -1,9 +1,16 @@
-1. Determine all structural surface types including flat-color props (walls, roofs, columns, chimneys, platforms, flat-color street lights)
+1. Determine all structural surface types including flat-color props (walls, roofs, columns, beams, chimneys, platforms, flat-color street lights).
+
+* If multiple differently colored surfaces can be represented with a single grayscale area (explained below) and vertex coloring (explained below), add them to the list as a single surface type.
+
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
+Example list:
 
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
+Example list:
 
-2. Determine maximum surface area for each structural surface type based on real world size.
+2. Determine unique details (windows, doors,
+
+3. Determine maximum surface size for each determined texture area based on real world size.
 
 * Çok yerde kullanılan ve renk farkı gerektirmeyen structural surface'lar için grayscale alan belirle texture'de (maximum is full white, minimum can be far from full black)
   100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
