@@ -4,23 +4,6 @@
 
 * Sides of a surface belongs to that surface. Don't add them to the list.
 
-<img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
-Example list:
-(Ignoring the cable car system. It's too complicated for this example.)
-* Yellow-brown wooden wall for all buildings,
-* Plain wooden columns, beams and frames for all buildings and fence tops (MINISC),
-* Plain metal fence rods around all buildings (MINISC). IMPORTANT: This one can't be included in plain wooden one above because they differ on metallic texture.
-* Roof for all buildings,
-* Concrete platform for all buildings (MINISC),
-* Stone wall on some buildings (MINISC),
-* External wood beam with snow on top,
-* Pipe chimney on all buildings (MINISC),
-* Roof top center pillar on hotel (MINISC),
-* From ground to roof stone chimneys on hotel (top and right side).
-
-<img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
-Example list:
-
 2. Determine unique details on STIFCPs: windows, doors, ...
 
 Ski resort:
@@ -68,3 +51,26 @@ For these reasons, color texture and normal texture parts can not be allocated a
 * Paint desired parts in metallic texture: 8bits 1 channel (rare parts are metal)
 * Paint desired parts in roughness texture: 8bits 1 channel (most parts are rough (0.85-0.95). rare parts smooth (glass, metal poles, etc)
 * Paint normal texture.
+
+## Example lists:
+
+### Ski resort: (Ignoring the cable car system. It's too complicated for this example.)
+<img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
+
+STIFCPs:
+* Yellow-brown wooden wall for all buildings,
+* Plain wooden columns, beams and frames for all buildings and fence tops (MINISC),
+* Plain metal fence rods around all buildings (MINISC). IMPORTANT: This one can't be included in plain wooden one above because they differ on metallic texture.
+* Roof for all buildings,
+* Concrete platform for all buildings (MINISC),
+* Stone wall on some buildings (MINISC),
+* External wood beam with snow on top,
+* Pipe chimney on all buildings (MINISC),
+* Roof top center pillar on hotel (MINISC),
+* From ground to roof stone chimneys on hotel (top and right side).
+
+### Green city:
+<img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
+
+STIFCPs:
+
