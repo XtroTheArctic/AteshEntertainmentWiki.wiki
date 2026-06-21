@@ -64,6 +64,9 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 
 ![image](https://github.com/user-attachments/assets/5108cff2-9d6d-4a72-802b-f0340e478f1f)
 
+## Textures
+1. Despite not being a tech limitation, texture sizes still must be power of two. This will allow existing UVs to be scaled up easily for a pixel perfect mapping when in need of increasing texture size.
+
 ## Actor Modelling (Humanoid and Non-Humanoid)
 1. Name the Armature as same as the model name because in Unity it's included in imported animation name.
 2. Keep Armature's and Skin mesh's transforms at origin and with zero rotation and scale.
