@@ -27,3 +27,5 @@ For these reasons, color texture and normal texture parts can not be allocated a
 *b) To support *a, meshes must have secondary UV channel:  "Color" and "Normal".
 
 <img width="230" height="147" alt="image" src="https://github.com/user-attachments/assets/aec2bd85-544c-4729-b2a1-218bc6c4b465" />
+
+* Rename color attribute of mesh (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
