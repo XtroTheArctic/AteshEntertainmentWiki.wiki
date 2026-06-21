@@ -50,6 +50,8 @@ For these reasons, color texture and normal texture parts can not be allocated a
 
 ## Example lists:
 
+* Screenshots are below the lists.
+
 ### Ski resort:
 (Ignoring the cable car system. It's too complicated for this example.)
 
