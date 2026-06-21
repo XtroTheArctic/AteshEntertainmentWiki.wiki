@@ -90,7 +90,14 @@ STIFCPs:
 * Plain round entrance column for some houses (MINISC),
 * Plain entrance platform for some houses (MINISC),
 * Brick chimney,
-* Concrete base under tall brick chimney (MINISC due to internal-gradient), 
+* Concrete base under tall brick chimney (MINISC due to internal-gradient),
+* Water tower roof (MINISC),
+* Water tower tank,
+* Water tower legs,
+* Plain store roof (MINISC),
+* Yellowish gray store wall (MINISC),
+* Dark store base (MINISC),
+* 
 * Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
@@ -101,6 +108,7 @@ Unique details on STIFCPs:
 * 2by1 vertical window on houses,
 * Brown door on houses,
 * Glass door on stores (different sized ones are the same),
+* Fraxis sign on tall store.
 
 Unique props:
 * Car (body and windows are MINISC separately),
