@@ -1,4 +1,4 @@
-1. Determine all structural surface types including flat-color props (STIFCPs): walls, roofs, columns, beams, chimneys, platforms, flat-color street lights.
+1. Determine all structural surface types including flat-color props (STIFCPs): walls, roofs, columns, beams, big stone chimneys, platforms, flat-color street lights.
 
 * If differently colored multiple surfaces can be represented with a single grayscale texture area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
 
@@ -12,7 +12,7 @@
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
-4. Determine the unique props: signs, flags, trees and bushes, ...
+4. Determine the unique props: signs, flags, vehicles, small pipe chimneys, trees and bushes, ...
 
 * Determine their texture area size similar to real world size but it doesn't have to match exactly.
 
@@ -63,7 +63,6 @@ STIFCPs:
 * Concrete platform for all buildings (MINISC),
 * Stone wall on some buildings (MINISC),
 * External wood beam with snow on top,
-* Pipe chimney on all buildings (MINISC),
 * Roof top center pillar on hotel (MINISC),
 * From ground to roof stone chimneys on hotel (top and right side).
 
@@ -73,6 +72,7 @@ Unique details on STIFCPs:
 
 Unique props:
 
+* Pipe chimney on all buildings (MINISC),
 * Red flag,
 * Wood bench,
 * Snowflake sign,
@@ -90,8 +90,14 @@ Unique details on STIFCPs:
 Unique props:
 * Car (body and windows are MINISC separately),
 * Truck (body, windows and box are MINISC separately),
+* Solar panel,
+* Pipe chimney on store buildings (MINISC),
+* AC machine on store buildings,
 * Tree with flowers,
 * Tall bush (big and small ones are the same),
+* Horizontal long bush (big and small ones are the same),
+* Thin tree like bush (big and small ones are the same),
+* Ball bush  (big and small ones are the same).
 
 
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
