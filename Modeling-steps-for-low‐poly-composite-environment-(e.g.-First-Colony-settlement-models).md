@@ -3,6 +3,7 @@
 * If differently colored multiple surfaces can be represented with a single grayscale texture area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
 
 * Sides of a surface belongs to that surface. Don't add them to the list.
+<img width="783" height="697" alt="image" src="https://github.com/user-attachments/assets/da81e8ec-5124-4563-94c8-28cd92108219" />
 
 * (See the example lists at the bottom of this page)
 
