@@ -4,26 +4,22 @@
 
 * Sides of a surface belongs to that surface. Don't add them to the list.
 
+(See the example lists at the bottom of this page)
+
 2. Determine unique details on STIFCPs: windows, doors, ...
 
-Ski resort:
-* Blue 2by2 cell window on all buildings,
-* Blue doors on all buildings,
-
-Green city:
+(See the example lists at the bottom of this page)
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
-4. Determine the unique props and their texture area size similar to real world size but it doesn't have to match exactly.
+4. Determine the unique props: signs, flags, trees and bushes, ...
 
-Ski resort:
-* Red flag,
-* Wood bench,
-* Snowflake sign,
-* Tree type A,
-* Tree type B.
+* Determine their texture area size similar to real world size but it doesn't have to match exactly.
 
-Green city:
+(See the example lists at the bottom of this page)
+
+
+
 
 * Multi-instance and internally-single-color (MINISC) structural surface'lar için grayscale alan belirle texture'de. Ör: farklı renklerde tuğlalar bulunduran duvar MINISC değildir.
 Grayscale definition: Maximum value (brightest) is full white. Minimum value (dark) can be far from full black, even near white if desired.
@@ -69,8 +65,23 @@ STIFCPs:
 * Roof top center pillar on hotel (MINISC),
 * From ground to roof stone chimneys on hotel (top and right side).
 
+Unique details on STIFCPs:
+* Blue 2by2 cell window on all buildings,
+* Blue doors on all buildings,
+
+Unique props:
+
+* Red flag,
+* Wood bench,
+* Snowflake sign,
+* Tree type A,
+* Tree type B.
+
 ### Green city:
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 
 STIFCPs:
 
+Unique details on STIFCPs:
+
+Unique props:
