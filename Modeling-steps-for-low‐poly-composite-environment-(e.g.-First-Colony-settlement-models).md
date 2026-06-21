@@ -26,7 +26,7 @@ Grayscale definition: Maximum value (brightest) is full white. Minimum value (da
 100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
 Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
 
-* Tek yerde kullanılan ve internal gradient bulunduran yüzeyler için de grayscale kuralı uygulanabilir.
+* Tek yerde kullanılsa bile internal-gradient bulunduran yüzeyler için de grayscale kuralı uygulanabilir.
 <img width="306" height="304" alt="image" src="https://github.com/user-attachments/assets/b6d9e8ef-e3d8-44c7-9fcf-1a30a417583f" />
 
 * Sade (düz renkli + AO'suz + az renkli grayscale gerektirmeyen) yüzeyler real world size gerektirmez. Normal UV map ayrı olduğu için normal map çizgileri olan sade yüzeyler de bu şekilde az texture kullanır.
@@ -87,7 +87,8 @@ STIFCPs:
 * House wall (MINISC),
 * House column (MINISC),
 * Concrete house base (MINISC),
-* 
+* Brick chimney,
+* Concrete base under tall brick chimney (MINISC due to internal-gradient), 
 * Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
