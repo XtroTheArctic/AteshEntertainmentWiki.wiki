@@ -13,6 +13,11 @@
 
 3. Determine maximum surface size for each determined texture area based on real world size.
 
+XXXXXXXXXXXXXXX:  Ölçü nasıl alınacak? Önce modelleme mi yapılması lazım? Modellemeyi ilerki aşamalarda anlatacaktık bu listelemelerden sonra sanki. Liste ölçüler ile ilerki modelleme adımında güncellenebilir, texture paint adımlarına geçmeden.
+XXXXXXXXXXXXXXX:
+
+
+
 4. Determine the unique props: signs, flags, vehicles, small pipe chimneys, garden decorations, trees and bushes.
 
 * Determine their texture area size similar to real world size but it doesn't have to match exactly.
