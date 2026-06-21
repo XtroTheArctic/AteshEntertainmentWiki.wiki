@@ -85,8 +85,10 @@ Unique props:
 STIFCPs:
 * House roof (MINISC),
 * House wall (MINISC),
-* House column (MINISC),
+* House wall column (MINISC),
 * Concrete house base (MINISC),
+* Plain round entrance column for some houses (MINISC),
+* Plain entrance platform for some houses (MINISC),
 * Brick chimney,
 * Concrete base under tall brick chimney (MINISC due to internal-gradient), 
 * Plain street light (Pole is MINISC. Light part can be textured separately),
