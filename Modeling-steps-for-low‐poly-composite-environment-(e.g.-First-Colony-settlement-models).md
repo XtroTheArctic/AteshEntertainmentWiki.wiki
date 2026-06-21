@@ -2,9 +2,14 @@
 
 * If differently colored multiple surfaces can be represented with a single grayscale texture area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
 
+* Sides of a surface belongs to that surface. Don't add them to the list.
+
 <img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
 Example list:
-* 
+* Yellow-brown wooden wall for all buildings,
+* Plain wooden columns and beams for all buildings (MINISC),
+* Roof for all buildings,
+* Concrete platform for all buildings (MINISC),
 
 <img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 Example list:
