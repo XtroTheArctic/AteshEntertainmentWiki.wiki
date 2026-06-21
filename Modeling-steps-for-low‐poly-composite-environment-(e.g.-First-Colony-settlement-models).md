@@ -85,7 +85,7 @@ Unique props:
 STIFCPs:
 * House roof (MINISC),
 * House wall (MINISC),
-* House wall column (MINISC),
+* Plain wall column on houses and tall store (MINISC),
 * Concrete house base (MINISC),
 * Plain round entrance column for some houses (MINISC),
 * Plain entrance platform for some houses (MINISC),
@@ -97,7 +97,12 @@ STIFCPs:
 * Plain store roof (MINISC),
 * Yellowish gray store wall (MINISC),
 * Dark store base (MINISC),
-* 
+* Brick thick store column (MINISC),
+* Concrete base of brick store columns (MINISC),
+* Narrow entrance roof on tall store (MINISC),
+* Tall store roof (MINISC),
+* Green white store window awning,
+* Plain store window awning (MINISC),
 * Plain street light (Pole is MINISC. Light part can be textured separately),
 
 Unique details on STIFCPs:
@@ -119,6 +124,7 @@ Unique props:
 * Garden prop: Flamingo,
 * Garden prop: Dwarf,
 * Vertical Fraxis sign,
+* Dark brown wooden planter under one green awning (wooden part is MINISC separated from top flower part),
 * Tree with flowers,
 * Tall bush (big and small ones are the same),
 * Horizontal long bush (different sized ones are the same),
