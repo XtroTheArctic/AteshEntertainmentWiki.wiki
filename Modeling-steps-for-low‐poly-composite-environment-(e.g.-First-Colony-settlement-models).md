@@ -32,10 +32,11 @@ Grayscale definition: Maximum value (brightest) is full white. Minimum value (da
 100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
 Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
 
-* Tek yerde kullanılsa bile internal-gradient bulunduran yüzeyler için de grayscale kuralı uygulanabilir.
+* single-color-different-shades (including gradients) yüzeyler için de grayscale kuralı uygulanabilir.
+Ex: Dark and light planks/bricks or gradient of single color tone.
 <img width="306" height="304" alt="image" src="https://github.com/user-attachments/assets/b6d9e8ef-e3d8-44c7-9fcf-1a30a417583f" />
 
-* Sade (düz renkli + AO'suz + az renkli grayscale gerektirmeyen) yüzeyler real world size gerektirmez. Normal UV map ayrı olduğu için normal map çizgileri olan sade yüzeyler de bu şekilde az texture kullanır.
+* Plain (düz renkli + AO'suz + az renkli grayscale gerektirmeyen) yüzeyler real world size gerektirmez. Normal UV map ayrı olduğu için normal map çizgileri olan sade yüzeyler de bu şekilde az texture kullanır.
 
 * Model significant columns and beams separated from wall surfaces.
 <img width="369" height="397" alt="image" src="https://github.com/user-attachments/assets/3891e3e9-75d2-4e03-9ee1-b3a3cde3f842" />
