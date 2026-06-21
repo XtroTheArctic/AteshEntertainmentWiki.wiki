@@ -50,8 +50,8 @@ For these reasons, color texture and normal texture parts can not be allocated a
 
 ## Example lists:
 
-### Ski resort: (Ignoring the cable car system. It's too complicated for this example.)
-<img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
+### Ski resort:
+(Ignoring the cable car system. It's too complicated for this example.)
 
 STIFCPs:
 * Yellow-brown wooden wall for all buildings,
@@ -78,10 +78,13 @@ Unique props:
 * Tree type B.
 
 ### Green city:
-<img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
 
 STIFCPs:
 
 Unique details on STIFCPs:
 
 Unique props:
+
+
+<img width="1069" height="837" alt="image" src="https://github.com/user-attachments/assets/493d6f42-f9ab-41ef-8970-b76cbfa0be17" />
+<img width="804" height="532" alt="image" src="https://github.com/user-attachments/assets/1ba5fb2c-ec34-41e1-bca1-e7435e045034" />
