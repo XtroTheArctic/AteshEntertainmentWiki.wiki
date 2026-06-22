@@ -1,3 +1,7 @@
+
+<img width="409" height="404" alt="image" src="https://github.com/user-attachments/assets/fb366bda-0ab6-4e07-90ab-1929b1345524" />
+
+
 1. Determine all structural surface types including flat-color props (STIFCPs): walls, roofs, columns, beams, big stone chimneys, platforms, flat-color street lights.
 
 * If differently colored multiple surfaces can be represented with a single grayscale texture area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
