@@ -1,90 +1,127 @@
+# General Rules
 
-<img width="409" height="404" alt="image" src="https://github.com/user-attachments/assets/fb366bda-0ab6-4e07-90ab-1929b1345524" />
-
-
-1. Determine all structural surface types including flat-color props (STIFCPs): walls, roofs, columns, beams, big stone chimneys, platforms, flat-color street lights.
-
-* If differently colored multiple surfaces can be represented with a single grayscale texture area (explained below) plus vertex coloring (explained below), add them to the list as a single surface type.
-
-* Sides of a surface belongs to that surface. Don't add them to the list.
-<img width="40%" height="40%" alt="image" src="https://github.com/user-attachments/assets/da81e8ec-5124-4563-94c8-28cd92108219" />
-
-* (See the example lists at the bottom of this page)
-
-2. Determine unique details on STIFCPs: windows, doors, banners/signs on walls.
-
-* (See the example lists at the bottom of this page)
-
-3. Determine maximum surface size for each determined texture area based on real world size.
-
-XXXXXXXXXXXXXXX:  Ölçü nasıl alınacak? Önce modelleme mi yapılması lazım? Modellemeyi ilerki aşamalarda anlatacaktık bu listelemelerden sonra sanki. Liste ölçüler ile ilerki modelleme adımında güncellenebilir, texture paint adımlarına geçmeden.
-XXXXXXXXXXXXXXX:
+* Recommended Blender Extension: Auto Reload (Check timer = 1 sec) 
+* Texture dimensions are power of two but doesn't have to be square.
+* Base color texture contains RGB areas and grayscale areas together.
+* AO details (cracks, holes, fake surface intersections) can be applied on both RGB and grayscale areas. AO painting is only for flat mesh surfaces which have fake intersections and angles. The game engine will generate AO automatically for non-flat mesh surfaces which have real intersections and angles.
+* 2 separate 8 bit single channel textures for metallic and roughness: Metal painting is very rare on a mostly black (0) texture; not a big workload for the artist. Roughness is somewhat rare on a mostly light gray (0.95) texture.
+* Normal mapping is used for some select surfaces so its texture will be a less workload.
+* Meshes will have color attribute named "VertexColor". All faces of a building are organized into multiple objects based on their shared vertex color. This prevents vertex colors being mixed up between different color faces and make it easier to apply a color to entire group of faces.
+* Environment Texel Density Standard: 0.3px/cm. This means, dimensions of color texture areas are proportional to corresponding mesh surface dimensions. This way, every surface will be textured with the same pixel quality.
+* To reduce modelling and UV mapping workload significantly, we don't divide walls into chunks for tiling (except very large ones). Instead, we sacrifice texture real estate by painting larger areas (via the mentioned texel density).
+* Very large surfaces can still be divided into 2 or 4 chunks so the texture areas still need to be tileable (seamless). Method #3 on this website helps with seamless textures: https://www.imgonline.com.ua/eng/make-seamless-texture.php
+* Environment will be rendered smaller than actors but we still model buildings at real world sizes in meters. They will be scaled down by the game engine.
 
 
+# Definitions
 
-4. Determine the unique props: signs, flags, vehicles, small pipe chimneys, garden decorations, trees and bushes.
+* Single Chroma: Combination of a Hue value and a Saturation value. No Brightness.
 
-* Determine their texture area size similar to real world size but it doesn't have to match exactly.
-
-* (See the example lists at the bottom of this page)
-
-
-
-
-* Multi-instance and internally-single-color (MINISC) structural surface'lar için grayscale alan belirle texture'de. Ör: farklı renklerde tuğlalar bulunduran duvar MINISC değildir.
-Grayscale definition: Maximum value (brightest) is full white. Minimum value (dark) can be far from full black, even near white if desired.
-100% grayscale olmak zorunda değil. Az renk tonu bulundurabilir. (ör: Dilimlenmiş odunun yaş çizgilerinin biraz turuncu olması)
-Ambient Occlusion için koyu boyanan yerler 100% grayscale olmalı (Az renkli yerlerin üstüne sonradan grayscale AO eklenebilir)
-
-* single-color-different-shades (including gradients) yüzeyler için de grayscale kuralı uygulanabilir.
-Ex: Dark and light planks/bricks or gradient of single color tone.
+* SOSC (Shades of Single Chroma): A mesh surface area which can be rendered via a grayscale texture area (brightness) multiplied by a single vertex color (chroma).
+Examples:
+Plain single chroma areas,
+Brick or wooden plank areas without different color chromas,
+Gradient single chroma areas.
 <img width="306" height="304" alt="image" src="https://github.com/user-attachments/assets/b6d9e8ef-e3d8-44c7-9fcf-1a30a417583f" />
 
-* Plain (düz renkli + AO'suz + az renkli grayscale gerektirmeyen) yüzeyler real world size gerektirmez. Normal UV map ayrı olduğu için normal map çizgileri olan sade yüzeyler de bu şekilde az texture kullanır.
+
+* STWSOSC (Surface Type with SOSC): A SOSC surface of an object in an environment concept art.
+Examples: walls, roofs, columns, beams, big stone chimneys, platforms, body of SOSC street lights, glass of SOSC street lights.
+
+* UST (Unique Surface Type): Remaining surfaces in concept art after STWSOSCs are taken out. These can not be rendered via a grayscale texture areas because they contain multiple chromas so, they are just regular RGB surfaces.
+Examples: windows, doors, banners/signs on walls, lawn decorations, trees and bushes.
+
+
+# Steps
+
+0. When determining surfaces in steps 1 and 2, ignore the color differences on concept art surfaces which can be implemented via normal map texture. Just assume they don't exist on the concept art surfaces.
+
+1. Determine all STWSOSCs based on the 2D concept art and make a list.
+
+* If separate surfaces with different chromas can be represented with a single grayscale texture area plus a vertex color, add them to the list as a single surface type entry.
+Example: Brown wooden plank wall and red wooden plank wall can be rendered with a single grayscale texture area with brown and red vertex colors.
+
+* If separate surfaces will have different metallic and roughness values, they can't be listed as a single surface. Tag these surfaces as [Metal], [Very Rough], [Some Smooth], etc. Don't tag regular ones (Non-metal, mostly rough).
+
+* Side faces of a surface belongs to that surface type. Don't add them to the list as separate entries.
+<img width="30%" height="30%" alt="image" src="https://github.com/user-attachments/assets/da81e8ec-5124-4563-94c8-28cd92108219" />
+
+2. Determine all USTs and make a list.
+
+* Metallic and roughness differences doesn't require separately listing.
+
+* Some objects can be made of combinations of STWSOSCs and USTs. Those surfaces must be listed separately. See the example lists at the bottom for more explanation.
+
+3. Perform modelling of STWSOSCs using the provided 3D concept model as a guide in Blender. Ignore USTs on STWSOSCs at this step. For example, create a full wall without cutting out window areas. Still can cut out STWSOSC areas on STWSOSC surfaces.
+
+* Create separate Blender files for each building and each prop belonging to the settlement. Similar props like trees and bushes can be grouped together. Building props goes to building's blend file.
+
+* Separate Blender files of a single settlement model will have a shared Blend file linked (link to the material). The shared blend file will contain the material and textures so all separate blend files can use the same resources.
+
+* Building object's (and all its sub objects') origin point is at the very first step a person would stand on at the flat ground level. This will prevent the building entrace from sinking into the ground when game engine places the building's origin onto a terrain.
+
+* Each mesh of an object which need to be placed separately by the game engine must be implemented as a single Blender object.
+Example:
+Individual props around a building -> Separate objects like crates, lawn decor, fence pieces.
+
+* All Blender objects will have normalized (1) scale, and prop origins will be at the bottom where they will be placed on the game engine terrain.
 
 * Model significant columns and beams separated from wall surfaces.
 <img width="369" height="397" alt="image" src="https://github.com/user-attachments/assets/3891e3e9-75d2-4e03-9ee1-b3a3cde3f842" />
 
-*a) Normal map detail resolution must be higher than color map detail resolution. Also, not all areas need normal mapping.
-For these reasons, color texture and normal texture parts can not be allocated at matching areas. As a result, normal map areas can be packed tighter effectively making the normal texture size smaller than color texture size (unless it needs to be large due to required high resolution normals of some areas).
+* Don't create mesh details which is impossible to see from maximum zoomed in game camera. Make them as flat parts of existing surfaces.
+Example: Window frames must not be extruded from walls.
 
-*b) To support *a, meshes must have secondary UV channel:  "Color" and "Normal".
+4. Perform modelling of individual object USTs. Cutout UST areas on STWSOSC surfaces.
 
-<img width="230" height="147" alt="image" src="https://github.com/user-attachments/assets/aec2bd85-544c-4729-b2a1-218bc6c4b465" />
+5. Calculate maximum texture area dimensions in centimeters for each determined surface type (STWSOSCs and USTs) based on largest modelled surface(and its side faces) of that type.
+* Write maximum texture area dimensions for each entry in the lists in this format below: 
+805x227+11cm: Wooden floor, (11 is the side face width in this example)
 
-* Rename color attribute of mesh (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
+6. Create separate image files for each surface type with the calculated dimensions.
 
-* Paint color texture.
-* Paint desired parts in metallic texture: 8bits 1 channel (rare parts are metal)
-* Paint desired parts in roughness texture: 8bits 1 channel (most parts are rough (0.85-0.95). rare parts smooth (glass, metal poles, etc)
-* Paint normal texture.
+7. Combine all images into the main Color texture.
 
-## Example lists:
+8. Repeat steps 6 and 7 for Roughness, Metallic and Normal textures.
+* Apply some smoothness(darkness) on roughness texture where metal areas are marked on metallic texture.
 
-* Screenshots are below the lists.
+9. Add Color, Roughness, Metallic and Normal textures to the material in the shared Blender file.
+
+10. Perform UV mapping of each face with the help of "UV > Project from View (Texel Density)" menu option. This will ensure the texel denisty standard is followed automaticaly.
+* This menu option comes as a script in provided Blend files.
+* Texel Density value is set as a custom property in Scene tab of properties panel.
+
+11. Rename color attribute of mesh (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
+
+12. Link separate building blend files into a single settlement blend file and place them in a settlement layout.
+
+* Front facing of main settlement object in game engine corresponds to +Y axis in Blender.
+
+# Example surface lists:
+
+* See the screenshots below the example lists.
+* These lists don't include maximum dimensions because we didn't model the exmample images from Civ6. Dimensions are calculated after finishing the modelling.
 
 ### Ski resort:
 (Ignoring the entire ground texture and cable car system. It's too complicated for this example.)
 
-STIFCPs:
+STWSOSCs:
+* Plain wooden columns, beams and frames for all buildings and fence tops,
+* [Metal] Plain metal fence rods around all buildings. Note: This one can't be included in plain wooden one above because they differ on metallic texture.
+* [Metal except snow] Snowy roof for all buildings,
+* Concrete platform for all buildings,
+* Stone wall on some buildings,
+* Roof top center pillar on hotel,
+* From ground to roof stone chimneys on hotel (top and right side),
+* One part of red white flag (Red and white parts via vertex color),
+* [Metal] Pipe chimney on all buildings.
+
+USTs:
+
 * Yellow-brown wooden wall for all buildings,
-* Plain wooden columns, beams and frames for all buildings and fence tops (MINISC),
-* Plain metal fence rods around all buildings (MINISC). IMPORTANT: This one can't be included in plain wooden one above because they differ on metallic texture.
-* Snowy roof for all buildings,
-* Concrete platform for all buildings (MINISC),
-* Stone wall on some buildings (MINISC),
+* [Glass areas are very smooth] Blue 2by2 cell window on all buildings,
+* [Glass areas are very smooth] Blue door on all buildings,
 * External wood beam with snow on top,
-* Roof top center pillar on hotel (MINISC),
-* From ground to roof stone chimneys on hotel (top and right side).
-
-Unique details on STIFCPs:
-* Blue 2by2 cell window on all buildings,
-* Blue door on all buildings,
-
-Unique props:
-
-* Pipe chimney on all buildings (MINISC),
-* Red flag,
 * Wood bench,
 * Snowflake sign,
 * Tree type A,
@@ -93,49 +130,53 @@ Unique props:
 ### Green city:
 (Ignoring the entire ground texture.)
 
-STIFCPs:
-* House roof (MINISC),
-* House wall (MINISC),
-* Plain wall column on houses and tall store (MINISC),
-* Concrete house base (MINISC),
-* Plain round entrance column for some houses (MINISC),
-* Plain entrance platform for some houses (MINISC),
+* This example is very detailed to provide more info but our models won't be this much detailed.
+
+STWSOSCs:
+* House roof,
+* House wall,
+* Plain wall column on houses and tall store,
+* Concrete house base,
+* [Smooth] Plain round entrance column for some houses,
+* [Some Smooth] Plain entrance platform for some houses,
+* Concrete base under tall brick chimney (This is STWSOSC due to internal-gradient),
+* [Metal] Water tower roof,
+* [Metal] Water tower tank (This is STWSOSC because small details still can be done via AO and Normal mapping),
+* [Metal] Water tower legs,
+* Plain store roof,
+* Yellowish gray store wall,
+* Dark store base,
+* Brick thick store column,
+* Concrete base of brick store columns,
+* Narrow entrance roof on tall store,
+* Tall store roof,
+* One part of alternating store window awning (Green and white parts via vertex color),
+* Plain store window awning,
+* [Some Metal] Pole of street light,
+* [Smooth] Glass part of street light,
+* [Metal] Pipe chimney on store buildings,
+* [Metal] Car body
+* [Metal] Truck body,
+* [Some Metal] Truck box,
+* [Very Smooth] Car and truck windows,
+* Dark brown wooden part of planter under one green awning,
+
+USTs:
 * Brick chimney,
-* Concrete base under tall brick chimney (MINISC due to internal-gradient),
-* Water tower roof (MINISC),
-* Water tower tank,
-* Water tower legs,
-* Plain store roof (MINISC),
-* Yellowish gray store wall (MINISC),
-* Dark store base (MINISC),
-* Brick thick store column (MINISC),
-* Concrete base of brick store columns (MINISC),
-* Narrow entrance roof on tall store (MINISC),
-* Tall store roof (MINISC),
-* Green white store window awning,
-* Plain store window awning (MINISC),
-* Plain street light (Pole is MINISC. Light part can be textured separately),
-
-Unique details on STIFCPs:
-* 2by4 vertical window on houses,
-* 1by2 vertical window on houses (different sized ones are the same),
-* Roof floor window on houses,
-* 3by2 horizontal window on houses (different sized ones are the same),
-* 2by1 vertical window on houses,
+* [Glass areas are very smooth] 2by4 vertical window on houses,
+* [Glass areas are very smooth] 1by2 vertical window on houses (different sized ones are the same),
+* [Glass areas are very smooth] Roof floor window on houses,
+* [Glass areas are very smooth] 3by2 horizontal window on houses (different sized ones are the same),
+* [Glass areas are very smooth] 2by1 vertical window on houses,
+* [Glass areas are very smooth] Glass door on stores (different sized ones are the same),
 * Brown door on houses,
-* Glass door on stores (different sized ones are the same),
-* Fraxis sign on tall store.
-
-Unique props:
-* Car (body and windows are MINISC separately),
-* Truck (body, windows and box are MINISC separately),
-* Solar panel,
-* Pipe chimney on store buildings (MINISC),
-* AC machine on store buildings,
-* Garden prop: Flamingo,
-* Garden prop: Dwarf,
 * Vertical Fraxis sign,
-* Dark brown wooden planter under one green awning (wooden part is MINISC separated from top flower part),
+* Fraxis sign on tall store wall.
+* [Smooth Glass, Metal Frame] Solar panel,
+* [Metal] AC machine on store buildings,
+* Lawn prop: Flamingo,
+* Lawn prop: Dwarf,
+* Top flower part of planter under one green awning,
 * Tree with flowers,
 * Tall bush (big and small ones are the same),
 * Horizontal long bush (different sized ones are the same),
