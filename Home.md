@@ -4,4 +4,4 @@ Welcome to the AteshEntertainmentWiki wiki!
 
 [Unity](Unity)
 
-[3D Modelling Rules](3D%20Modelling%20Rules)
+[Blender](Blender)
