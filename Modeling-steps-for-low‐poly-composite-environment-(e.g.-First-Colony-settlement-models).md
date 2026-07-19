@@ -36,7 +36,7 @@ Examples: windows, doors, banners/signs on walls, lawn decorations, trees and bu
 
 0. When determining surfaces in steps 1 and 2, ignore the color differences on concept art surfaces which can be implemented via normal map texture. Just assume they don't exist on the concept art surfaces.
 
-1. Determine all STWSOSCs based on the 2D concept art and make a list.
+1. Determine all STWSOSCs based on the 2D concept art and make a list in Determinations.xlsx (Excel table).
 
 * If separate surfaces with different chromas can be represented with a single grayscale texture area plus a vertex color, add them to the list as a single surface type entry.
 Example: Brown wooden plank wall and red wooden plank wall can be rendered with a single grayscale texture area with brown and red vertex colors.
@@ -54,29 +54,28 @@ Example: Brown wooden plank wall and red wooden plank wall can be rendered with 
 
 3. Perform modelling of STWSOSCs using the provided 3D concept model as a guide in Blender. Ignore USTs on STWSOSCs at this step. For example, create a full wall without cutting out window areas. Still can cut out STWSOSC areas on STWSOSC surfaces.
 
-* Create separate Blender files for each building and each prop belonging to the settlement. Similar props like trees and bushes can be grouped together. Building props goes to building's blend file.
+* Create a shared Blender file containing a single material for the entire settlement. Also, all shared props must be modelled in this shared file. They will be placed around and on the buildings in the main Settlement Blend file later. Building specific props can still be modelled in the building file (Ex: Anvil of Blacksmith).
 
-* Separate Blender files of a single settlement model will have a shared Blend file linked (link to the material). The shared blend file will contain the material and textures so all separate blend files can use the same resources.
+* Create separate Blender files for each building. The settlement material and structurally important props (Ex: Stairs, Chimney) must be linked from the shared file to the building files.
 
-* Building object's (and all its sub objects') origin point is at the very first step a person would stand on at the flat ground level. This will prevent the building entrace from sinking into the ground when game engine places the building's origin onto a terrain.
+* Building object's (and all its sub objects') origin point is at the very first step a person would stand on at the flat ground level. This will prevent the building entrance from sinking into the ground when game engine places the building's origin onto a terrain.
 
 * Each mesh of an object which need to be placed separately by the game engine must be implemented as a single Blender object.
 Example:
-Individual props around a building -> Separate objects like crates, lawn decor, fence pieces.
+Individual props around a building -> Separate objects like crates, lawn decor, fence pieces. As mentioned above, most props must be modelled in the shared Blender file.
 
 * All Blender objects will have normalized (1) scale, and prop origins will be at the bottom where they will be placed on the game engine terrain.
 
-* Model significant columns and beams separated from wall surfaces.
+* The columns and beams which are significantly different looking than the walls must be modelled as separate meshes.
 <img width="369" height="397" alt="image" src="https://github.com/user-attachments/assets/3891e3e9-75d2-4e03-9ee1-b3a3cde3f842" />
 
-* Don't create mesh details which is impossible to see from maximum zoomed in game camera. Make them as flat parts of existing surfaces.
-Example: Window frames must not be extruded from walls.
+* Insignificant columns and beams must be modelled as flat faces on the wall surfaces. Don't create mesh details which is impossible to see from maximum zoomed in game camera. Make them as flat parts of existing surfaces.
+Example: Window frames must not be extruded outward from walls.
 
 4. Perform modelling of individual object USTs. Cutout UST areas on STWSOSC surfaces.
 
-5. Calculate maximum texture area dimensions in centimeters for each determined surface type (STWSOSCs and USTs) based on largest modelled surface(and its side faces) of that type.
-* Write maximum texture area dimensions for each entry in the lists in this format below: 
-805x227+11cm: Wooden floor, (11 is the side face width in this example)
+5. After all buildings of a settlement are modelled, calculate the maximum texture area dimensions in centimeters for each determined surface type (STWSOSCs and USTs) based on largest modelled surface(and its side faces) of that type.
+* Write the maximum texture area dimensions for each entry in the lists in Determinations.xlsx.
 
 6. Create separate image files for each surface type with the calculated dimensions.
 
@@ -87,11 +86,11 @@ Example: Window frames must not be extruded from walls.
 
 9. Add Color, Roughness, Metallic and Normal textures to the material in the shared Blender file.
 
-10. Perform UV mapping of each face with the help of "UV > Project from View (Texel Density)" menu option. This will ensure the texel denisty standard is followed automaticaly.
+10. Perform UV mapping of each face with the help of "UV > Project from View (Texel Density)" menu option. This will ensure that the texel density standard is followed automatically.
 * This menu option comes as a script in provided Blend files.
 * Texel Density value is set as a custom property in Scene tab of properties panel.
 
-11. Rename color attribute of mesh (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
+11. Rename the color attribute of all meshes (default Blender name is "Attribute") to "VertexColor". Paint the vertices of grayscale areas with desired colors.
 
 12. Link separate building blend files into a single settlement blend file and place them in a settlement layout.
 
@@ -100,7 +99,7 @@ Example: Window frames must not be extruded from walls.
 # Example surface lists:
 
 * See the screenshots below the example lists.
-* These lists don't include maximum dimensions because we didn't model the exmample images from Civ6. Dimensions are calculated after finishing the modelling.
+* These lists don't include maximum dimensions because we didn't model the example images from Civ6. Dimensions are calculated after finishing the modelling.
 
 ### Ski resort:
 (Ignoring the entire ground texture and cable car system. It's too complicated for this example.)
