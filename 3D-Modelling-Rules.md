@@ -53,6 +53,9 @@ Some models have to contain LODs (Ex: Tree assets which are used in Unity Terrai
 ![LOD.png](https://github.com/user-attachments/assets/c7e26a97-e43d-4ae7-8ef0-924e7630b273)
 
 ## Material Setup
+When it's possible, a single model must use a single material for Unity rendering performance.
+<br>
+<br>
 Material and Texture names must be defined like this: ModelName+ObjectName
 <br>
 Example: In Coop model, there are two materials: CoopBuilding and CoopFence.
