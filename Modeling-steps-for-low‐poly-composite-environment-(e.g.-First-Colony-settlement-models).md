@@ -5,7 +5,7 @@
 * Base color texture contains RGB areas and grayscale areas together.
 * AO details (cracks, holes, fake surface intersections) can be applied on both RGB and grayscale areas. AO painting is only for flat mesh surfaces which have fake intersections and angles. The game engine will generate AO automatically for non-flat mesh surfaces which have real intersections and angles.
 * 2 separate 8 bit single channel textures for metallic and roughness: Metal painting is very rare on a mostly black (0) texture; not a big workload for the artist. Roughness is somewhat rare on a mostly light gray (0.95) texture.
-* Normal mapping is used for some select surfaces so its texture will be a less workload.
+* Normal mapping is used for some select surfaces so its texture will be less of a workload for the modeller.
 * Meshes will have color attribute named "VertexColor". All faces of a building are organized into multiple objects based on their shared vertex color. This prevents vertex colors being mixed up between different color faces and make it easier to apply a color to entire group of faces.
 * Environment Texel Density Standard: 0.3px/cm. This means, dimensions of color texture areas are proportional to corresponding mesh surface dimensions. This way, every surface will be textured with the same pixel quality.
 * To reduce modelling and UV mapping workload significantly, we don't divide walls into chunks for tiling (except very large ones). Instead, we sacrifice texture real estate by painting larger areas (via the mentioned texel density).
