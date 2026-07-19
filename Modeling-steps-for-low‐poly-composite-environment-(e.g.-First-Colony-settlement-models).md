@@ -10,7 +10,7 @@
 * Environment Texel Density Standard: 0.3px/cm. This means, dimensions of color texture areas are proportional to corresponding mesh surface dimensions. This way, every surface will be textured with the same pixel quality.
 * To reduce modelling and UV mapping workload significantly, we don't divide walls into chunks for tiling (except very large ones). Instead, we sacrifice texture real estate by painting larger areas (via the mentioned texel density).
 * Very large surfaces can still be divided into 2 or 4 chunks so the texture areas still need to be tileable (seamless). Method #3 on this website helps with seamless textures: https://www.imgonline.com.ua/eng/make-seamless-texture.php
-* Environment will be rendered smaller than actors but we still model buildings at real world sizes in meters. They will be scaled down by the game engine.
+* In First Colony game, the environment will be rendered smaller than actors but we still model buildings at real world sizes in meters. They will be scaled down by the game engine.
 
 
 # Definitions
