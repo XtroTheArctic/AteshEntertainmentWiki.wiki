@@ -78,6 +78,9 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 
 
 ## Humanoid Actor Bone Names
+UnityGLTF importer can recognize default Mixamo bone names but we don't want "mixamo:" prefix in bone names for human readability for Both in Blender and Unity.
+
+If the bones need to be named manually instead of using a mixamo rig, the names shown below must be preferred.
 Optional ones are marked with parentheses below.
 <pre>
 Hips > Spine > (Chest) > (UpperChest) > (Neck) > Head > (Jaw)<br>
