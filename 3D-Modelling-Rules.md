@@ -72,7 +72,7 @@ Example: In Stable, fence and building textures are named: StableBuilding and St
 
 ## Actor Modelling (Humanoid and Non-Humanoid)
 1. Name the Armature as same as the model name because in Unity it's included in imported animation name.
-2. Keep Armature's and Skin mesh's transforms at origin and with zero rotation and scale.
+2. Keep Armature's and Skin mesh's transforms at origin and with zero rotation and one scale.
 3. Implement all animations of a non-humanoid actor in the same single file as separate Blender Actions. Humanoid animations doesn't have to be implemented in the same file because, in Unity, Mecanim can apply different animations onto any humanoid model.
 4. Animate the root bone to move the model in the scene to be able to apply root motion in Unity correctly.
 
