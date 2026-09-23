@@ -99,7 +99,9 @@ Add a bone named RootForGenericAvatar at the scene origin, with its default posi
 
 ## Non-Humanoid (Generic) Actor Bones WITHOUT Root Motion like Wagon
 Since these are moved via scripting instead of Mecanim root motion, the special RootForGenericAvatar bone is not required.
+
 Also, these model files don't need Ghost FBX exporter settings as shown in configuration section below.
+
 For more info, see [Transferring animations from Blender to Unity](Transferring-animations-from-Blender-to-Unity).
 
 ## Exporting
@@ -110,6 +112,7 @@ For more info, see [Transferring animations from Blender to Unity](Transferring-
 ![image](https://github.com/user-attachments/assets/5b4d818a-f025-4fd3-91ef-c0f345b873a6)
 
 3. For actor models, configure 2 exporters at the same time: GLTF for model itself and FBX for animations.
+
 The models which are moved via scripting like Wagon don't need FBX animation exporter.
 
 ![image](https://github.com/user-attachments/assets/add89893-0a24-4a46-82a8-9fd51e2c6cc7)
