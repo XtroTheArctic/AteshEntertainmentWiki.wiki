@@ -94,6 +94,9 @@ _____ > LeftUpLeg > LeftLeg > LeftFoot > (LeftToe)<br>
 _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 </pre>
 
+## Non-Humanoid (Generic) Actor Bones
+Add a bone named RootForGenericAvatar at the scene origin, with its default position and orientation unchanged. Make the skeleton root (for example, Hips) its child. Keep this bone at the model’s object pivot. Animate RootForGenericAvatar with the root motion’s horizontal movement (X and Y in Blender); keep the skeleton root’s horizontal position stationary. Unity uses RootForGenericAvatar to identify the Generic model’s pivot. Without it, Unity may place the pivot beneath the skeleton root, such as between the rear feet.
+
 ## Exporting
 1. Wrap the model objects into a collection and name it as how it's used in Unity (Ex: The blender file's name may be "Car v1 Final" but it will be named as "Car" in Unity.
 
