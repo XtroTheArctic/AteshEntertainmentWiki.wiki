@@ -94,8 +94,13 @@ _____ > LeftUpLeg > LeftLeg > LeftFoot > (LeftToe)<br>
 _____ > RightUpLeg > RightLeg > RightFoot > (RightToe)
 </pre>
 
-## Non-Humanoid (Generic) Actor Bones
+## Non-Humanoid (Generic) Actor Bones WITH Root Motion like Bear
 Add a bone named RootForGenericAvatar at the scene origin, with its default position and orientation unchanged. Make the skeleton root (for example, Hips) its child. Keep this bone at the model’s object pivot. Animate RootForGenericAvatar with the root motion’s horizontal movement (X and Y in Blender); keep the skeleton root’s horizontal position stationary. Unity uses RootForGenericAvatar to identify the Generic model’s pivot. Without it, Unity may place the pivot beneath the skeleton root, such as between the rear feet.
+
+## Non-Humanoid (Generic) Actor Bones WITHOUT Root Motion like Wagon
+Since these are moved via scripting instead of Mecanim root motion, the special RootForGenericAvatar bone is not required.
+Also, these model files don't need Ghost FBX exporter settings as shown in configuration section below.
+For more info, see [Transferring animations from Blender to Unity](Transferring-animations-from-Blender-to-Unity).
 
 ## Exporting
 1. Wrap the model objects into a collection and name it as how it's used in Unity (Ex: The blender file's name may be "Car v1 Final" but it will be named as "Car" in Unity.
@@ -105,6 +110,7 @@ Add a bone named RootForGenericAvatar at the scene origin, with its default posi
 ![image](https://github.com/user-attachments/assets/5b4d818a-f025-4fd3-91ef-c0f345b873a6)
 
 3. For actor models, configure 2 exporters at the same time: GLTF for model itself and FBX for animations.
+The models which are moved via scripting like Wagon don't need FBX animation exporter.
 
 ![image](https://github.com/user-attachments/assets/add89893-0a24-4a46-82a8-9fd51e2c6cc7)
 ![image](https://github.com/user-attachments/assets/66d0f738-3a57-4732-885e-43d145a66d32)
