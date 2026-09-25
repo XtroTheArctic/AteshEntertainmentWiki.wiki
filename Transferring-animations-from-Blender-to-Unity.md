@@ -1,4 +1,4 @@
-# All Animations via Armature (Skinned Mesh)
+# All Animations via Armature (Skinned Mesh) in GLB
 
 This approach is used for models that **do not require root motion**. For example, the Wagon in First Colony is moved entirely by Unity scripts rather than animation clips. However, it still needs to be a single skinned mesh instead of a collection of separate objects because its individual parts (such as the wheels, canvas, and tongue) must be able to animate for actions like GetHit and Destruct.
 
