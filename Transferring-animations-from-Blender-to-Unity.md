@@ -8,15 +8,14 @@ Instead, we create an armature hierarchy and animate all moving parts through bo
 
 The model and all of its animations are exported together in a single "<model name>.glb" file.
 
-# Ghost FBX for Models with Root Motion
+# Ghost FBX for Humanoid Models with Root Motion
 
-This approach is used for character and animal models, such as the Horse in First Colony.
+This approach is used for humanoid character models only. Non-humanoid models (like Horse in First Colony) can have their animations in a single GLB file along with the model itself. UnityGLTF can import them as generic clips with root motion support without a problem.
 
-These models require **root motion** so that Unity Mecanim can move them automatically during animation playback. Although Blender can export both the armature and its animations to GLB, UnityGLTF (and other third-party glTF importers) cannot generate AnimationClips with root motion support. As explained here:
-https://github.com/KhronosGroup/UnityGLTF/issues/874#issuecomment-2998220147
+Humanoid models however require this Ghost FBX method so that Unity Mecanim can apply root motion to move them in the scene automatically during animation playback. Although Blender can export both the armature and its animations to GLB, UnityGLTF (and other third-party glTF importers) cannot generate AnimationClips with root motion support for humanoid avatars as explained here: https://github.com/KhronosGroup/UnityGLTF/issues/916
 
 Only Unity's built-in FBX importer supports creating root-motion animation clips.
 
-For this reason, the model is exported as "<model name>.glb" **without the armature**, while the armature and all animation clips are exported separately as "<model name>_AnimForGltf.fbx".
+For this reason, the humanoid model is exported as "<model name>.glb" **without the armature**, while the armature and all animation clips are exported separately as "<model name>_AnimForGltf.fbx".
 
 In Unity, the mesh from the GLB is combined with the animations from the Ghost FBX, allowing the model to use Unity Mecanim with full root motion support.
